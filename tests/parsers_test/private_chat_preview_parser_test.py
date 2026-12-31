@@ -11,7 +11,7 @@ from funpayparsers.parsers import PrivateChatPreviewsParser
 
 
 html = """
-<a href="https://funpay.com/chat/?node={id}" class="contact-item" data-id="{id}" data-node-msg="{last_message_id}" data-user-msg="{last_read_message_id}">
+<a href="https://funpay.com/chat/?node={id}" class="contact-item" data-id="{id}" data-name="{name}" data-node-msg="{last_message_id}" data-user-msg="{last_read_message_id}">
     <div class="contact-item-photo">
         <div class="avatar-photo" style="background-image: url({avatar_url});"></div>
     </div>
@@ -31,6 +31,7 @@ def chat_preview_data() -> PrivateChatPreview:
     return PrivateChatPreview(
         raw_source='',
         id=random.randint(1, 999999999),
+        name=f'users-{random.randint(1, 999999999)}-{random.randint(1, 999999999)}',
         is_unread=False,
         username=''.join(
             random.choice(chars) for _ in range(random.randint(5, 25))

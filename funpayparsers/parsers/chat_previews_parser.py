@@ -38,6 +38,7 @@ class PrivateChatPreviewsParser(
                 id=int(
                     chat.attributes['data-id']  # type: ignore[arg-type] # always has data-id
                 ),
+                name=chat.attributes['data-name'],  # type: ignore[arg-type]  # always has data-name
                 # chat always has a class
                 is_unread='unread' in chat.attributes['class'],  # type: ignore[operator]
                 username=chat.css('div.media-user-name')[0].text(strip=True),

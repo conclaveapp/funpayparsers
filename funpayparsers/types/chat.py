@@ -21,6 +21,9 @@ class PrivateChatPreview(FunPayObject):
     id: int
     """Chat ID."""
 
+    name: str
+    """Chat name."""
+
     is_unread: bool
     """True, if chat is unread (orange chat)."""
 
